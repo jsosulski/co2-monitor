@@ -30,6 +30,23 @@ Pass `--with-dash` to also start the Python visualization dashboard (via `visual
 cargo run -r --features pc -- --with-dash
 ```
 
+Alternatively, pass `--with-rust-visualization` to use the built-in Rust visualization server instead.
+It serves an HTML page (charts rendered client-side with d3.js) directly from the CLI process on
+`http://0.0.0.0:51000` — no Python required:
+
+```bash
+cargo run -r --features pc -- --with-rust-visualization
+```
+
+The Rust server reads the same `log.csv` the CLI writes (in the current working directory), filters it by
+time window and downsamples it with the LTTB algorithm (or naive sampling, like the Python app). The web
+assets in `web/` are embedded into the binary at compile time, and responses are compressed with
+`tower-http`. To try the visualization without a connected sensor, run the standalone example:
+
+```bash
+cargo run -r --features pc --example viz_server
+```
+
 You might get some permission errors when your user does not have permissions to directly access HID devices.
 How do HID Keyboards work then, you ask? `¯\_(ツ)_/¯`
 In any case, if you don't want to do the responsible thing and create the udev rules, you can always run the CLI with
@@ -47,7 +64,7 @@ cd visualize/
 uv run main.py
 ```
 
-It will look like this:
+(or just use the Rust visualization via `--with-rust-visualization`, see above). It will look like this:
 
 ![](./visualize/example.png)
 

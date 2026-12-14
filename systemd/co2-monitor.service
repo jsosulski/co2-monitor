@@ -29,7 +29,7 @@ Type=simple
 User=jan
 Group=plugdev
 WorkingDirectory=/home/jan/dev/rust/co2
-ExecStart=/home/jan/dev/rust/co2/target/release/co2_cli --with-dash
+ExecStart=/home/jan/dev/rust/co2/target/release/co2_cli --with-rust-visualization
 
 Restart=on-failure
 RestartSec=5

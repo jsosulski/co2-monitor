@@ -58,6 +58,14 @@ fn main() {
     let with_dash = std::env::args().skip(1).any(|arg| arg == "--with-dash");
     let _dash_guard = with_dash.then(start_dashboard).flatten();
 
+    let with_rust_visualization =
+        std::env::args().skip(1).any(|arg| arg == "--with-rust-visualization");
+    if with_rust_visualization {
+        co2_monitor::visualization::spawn_server(
+            co2_monitor::visualization::DEFAULT_LISTEN_ADDR,
+        );
+    }
+
     use std::fs::OpenOptions;
     const LOG_NAME: &str = "log.csv";
 

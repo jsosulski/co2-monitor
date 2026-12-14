@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live CO₂ &amp; Temperature Monitor</title>
+  <style>
+    body {
+      font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 16px;
+      background: #fff;
+      color: #000;
+    }
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.4em;
+    }
+
+    #current {
+      margin: 4px 0 10px 0;
+      font-size: 1.25em;
+      min-height: 1.2em;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .controls label {
+      margin-right: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .group-label {
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    #chart {
+      width: 100%;
+    }
+
+    #chart svg {
+      display: block;
+      font-size: 35px;
+    }
+
+    .error {
+      color: #c00;
+    }
+
+    text {
+      font-family: inherit;
+    }
+  </style>
+</head>
+
+<body>
+  <h3>Live CO₂ &amp; Temperature Monitor</h3>
+  <div id="current"></div>
+  <div class="controls">
+    <span id="options">
+      <span class="group-label">Options:</span>
+      <label><input type="checkbox" id="opt-auto" checked> Auto update</label>
+      <label><input type="checkbox" id="opt-naive"> Naive sampling</label>
+      <label><input type="checkbox" id="opt-fixed" checked> Fixed y-lim</label>
+    </span>
+    <span id="intervals">
+      <span class="group-label">Interval:</span>
+      <label><input type="radio" name="interval" value="full"> Full</label>
+      <label><input type="radio" name="interval" value="3d"> 3 days</label>
+      <label><input type="radio" name="interval" value="1d"> 1 day</label>
+      <label><input type="radio" name="interval" value="8h" checked> 8 hour</label>
+      <label><input type="radio" name="interval" value="1h"> 1 hour</label>
+    </span>
+  </div>
+  <div id="chart"></div>
+  <script src="/d3.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+
+</html>

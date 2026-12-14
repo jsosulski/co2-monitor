@@ -6,6 +6,8 @@
 pub mod device;
 #[cfg(feature = "pc")]
 pub mod pc;
+#[cfg(feature = "pc")]
+pub mod visualization;
 
 #[doc(inline)]
 pub use device::{Co2MonitorCommunication, MonitorError};
