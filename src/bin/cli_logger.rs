@@ -1,6 +1,7 @@
 //! Whenever a new complete reading is available, logs it *as a whole*. When the sensor reading didn't change, a
 //! simple '.' is appended to the line. In addition writes readings to a csv file.
 use chrono::{Local, NaiveDateTime};
+use clap::Parser;
 use co2_monitor::{
     MonitorReading, MonitorReadingParts, device::Co2MonitorCommunication, pc::PcCo2Monitor,
 };
@@ -52,18 +53,35 @@ struct Row {
     co2_is_valid: bool,
 }
 
+/// Logs CO2 readings to stdout and a CSV file.
+#[derive(Parser)]
+#[command(version, about)]
+struct Args {
+    /// Start the Python visual dashboard alongside logging.
+    #[arg(long)]
+    with_dash: bool,
+
+    /// Start the Rust visualization server alongside logging.
+    #[arg(long)]
+    with_rust_visualization: bool,
+
+    /// Port for the Rust visualization server (default: 51000).
+    #[arg(long, value_name = "PORT")]
+    port: Option<u16>,
+}
+
 fn main() {
+    let args = Args::parse();
     let program_start = std::time::Instant::now();
 
-    let with_dash = std::env::args().skip(1).any(|arg| arg == "--with-dash");
-    let _dash_guard = with_dash.then(start_dashboard).flatten();
+    let _dash_guard = args.with_dash.then(start_dashboard).flatten();
 
-    let with_rust_visualization =
-        std::env::args().skip(1).any(|arg| arg == "--with-rust-visualization");
-    if with_rust_visualization {
-        co2_monitor::visualization::spawn_server(
-            co2_monitor::visualization::DEFAULT_LISTEN_ADDR,
-        );
+    if args.with_rust_visualization {
+        let addr = match args.port {
+            Some(port) => format!("0.0.0.0:{port}"),
+            None => co2_monitor::visualization::DEFAULT_LISTEN_ADDR.to_string(),
+        };
+        co2_monitor::visualization::spawn_server(&addr);
     }
 
     use std::fs::OpenOptions;

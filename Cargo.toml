@@ -17,6 +17,7 @@ axum = { version = "0.8", optional = true }
 tower-http = { version = "0.7", features = ["compression-gzip"], optional = true }
 serde_json = { version = "1", optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "net"], optional = true }
+clap = { version = "4", features = ["derive"], optional = true }
 
 [features]
 pc = [
@@ -28,6 +29,7 @@ pc = [
     "dep:tower-http",
     "dep:serde_json",
     "dep:tokio",
+    "dep:clap",
 ]
 
 [dev-dependencies]
